@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHADOW Z | Gaming Store</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+:root{
+--bg:#080810;--card:#121222;--purple:#9d4dff;
+--pink:#ed3dff;--text:#fff;--muted:#aaa;
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:var(--bg);color:white;
+font-family:Cairo,sans-serif;overflow-x:hidden;
+}
+body:before{
+content:"";position:fixed;inset:0;z-index:-1;
+background:radial-gradient(circle at 15% 20%,#5514a433,transparent 35%),
+radial-gradient(circle at 85% 75%,#b000cc22,transparent 35%);
+}
+header{
+padding:20px;text-align:center;
+border-bottom:1px solid #9d4dff55;
+background:#0c0b18dd;position:sticky;top:0;z-index:5;
+backdrop-filter:blur(15px);
+}
+.logo{
+font-size:32px;font-weight:900;letter-spacing:3px;
+color:white;text-shadow:0 0 15px var(--purple);
+}
+.logo span{color:var(--pink)}
+.hero{text-align:center;padding:65px 15px 35px}
+.hero h1{font-size:36px;margin:0;color:white}
+.hero h1 span{color:var(--purple)}
+.hero p{color:#bbb;font-size:14px}
+.glow{
+display:inline-block;padding:10px 25px;border-radius:30px;
+background:#9d4dff20;border:1px solid var(--purple);
+color:#d7aaff;margin-top:12px;
+}
+.container{max-width:700px;margin:auto;padding:15px}
+.section-title{text-align:center;margin:30px 0 20px}
+.section-title h2{font-size:23px}
+.grid{
+display:grid;grid-template-columns:repeat(2,1fr);gap:14px;
+}
+.card{
+background:linear-gradient(145deg,#19192d,#10101b);
+border:1px solid #7733aa66;border-radius:18px;
+padding:18px 10px;text-align:center;cursor:pointer;
+transition:.3s;position:relative;overflow:hidden;
+}
+.card:hover{
+transform:translateY(-5px);
+border-color:var(--pink);
+box-shadow:0 0 20px #a42bff44;
+}
+.card .emoji{font-size:35px}
+.card h3{margin:8px 0 0;font-size:16px}
+.card small{color:#aaa}
+.panel{
+display:none;background:var(--card);
+padding:20px;border:1px solid #963dff;
+border-radius:20px;margin:20px 0;
+animation:show .35s ease;
+}
+@keyframes show{
+from{opacity:0;transform:translateY(12px)}
+to{opacity:1;transform:translateY(0)}
+}
+input,select{
+width:100%;padding:14px;margin:9px 0;
+background:#090914;color:white;
+border:1px solid #59317c;border-radius:12px;
+font-family:inherit;outline:none;
+}
+button{
+border:0;border-radius:12px;padding:13px 20px;
+background:linear-gradient(100deg,#7627e9,#e33de8);
+color:white;font-family:inherit;font-weight:bold;
+cursor:pointer;width:100%;margin-top:10px;
+}
+button:hover{filter:brightness(1.2)}
+button:disabled{opacity:0.6;cursor:not-allowed}
+.back{background:#29233b}
+.price{
+color:#e5a0ff;font-size:19px;font-weight:bold;
+margin:12px;
+}
+.notice{
+padding:13px;border:1px solid #6d3a94;
+border-radius:12px;background:#a03bff12;
+font-size:13px;color:#ddd;margin:12px 0;
+}
+footer{
+text-align:center;padding:30px;color:#888;
+border-top:1px solid #332344;margin-top:40px;
+}
+.hidden{display:none}
+@media(max-width:390px){
+.hero h1{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">SHADOW <span>Z</span></div>
+<small>THE DARK SIDE OF GAMING</small>
+</header>
+
+<div class="hero">
+<h1>أهلاً بك في <span>SHADOW Z</span></h1>
+<p>وجهتك الأولى لشحن الألعاب وبيع الحسابات</p>
+<div class="glow">⚡ سرعة • أمان • تميز ⚡</div>
+</div>
+
+<main class="container">
+
+<div id="home">
+<div class="section-title">
+<h2>🎮 اختر الخدمة</h2>
+<p style="color:#aaa">اختار القسم اللي محتاجه</p>
+</div>
+
+<div class="grid">
+<div class="card" onclick="openPanel('games')">
+<div class="emoji">🎮</div>
+<h3>شحن الألعاب</h3>
+<small>جميع الألعاب والباقات</small>
+</div>
+
+<div class="card" onclick="openPanel('accounts')">
+<div class="emoji">💎</div>
+<h3>حسابات Play Points</h3>
+<small>جميع السيرفرات</small>
+</div>
+
+<div class="card" onclick="openPanel('contact')">
+<div class="emoji">📞</div>
+<h3>خدمة العملاء</h3>
+<small>تواصل معنا</small>
+</div>
+
+<div class="card" onclick="openPanel('about')">
+<div class="emoji">👑</div>
+<h3>عن SHADOW Z</h3>
+<small>متجرك المفضل</small>
+</div>
+</div>
+</div>
+
+<!-- قسم الألعاب -->
+<div class="panel" id="games">
+<h2>🎮 اختر اللعبة</h2>
+<select id="game" onchange="showPackages()">
+<option value="">-- اختر اللعبة --</option>
+<option value="Free Fire">Free Fire</option>
+<option value="PUBG Mobile">PUBG Mobile</option>
+<option value="PES / eFootball">PES / eFootball</option>
+<option value="Call of Duty">Call of Duty</option>
+<option value="Roblox">Roblox</option>
+<option value="Mobile Legends">Mobile Legends</option>
+<option value="Blood Strike">Blood Strike</option>
+<option value="Clash of Clans">Clash of Clans</option>
+<option value="Clash Royale">Clash Royale</option>
+<option value="Brawl Stars">Brawl Stars</option>
+<option value="لعبة أخرى">لعبة أخرى</option>
+</select>
+
+<div id="packageArea" class="hidden">
+<h3>اختر الباقة</h3>
+<select id="package" onchange="updatePrice()"></select>
+<div class="price" id="price"></div>
+<input id="playerID" placeholder="أدخل ID اللاعب">
+<button id="payGameBtn" onclick="startPayment()">ادفع الآن تلقائياً 💳</button>
+</div>
+<button class="back" onclick="goHome()">رجوع</button>
+</div>
+
+<!-- قسم الحسابات -->
+<div class="panel" id="accounts">
+<h2>💎 حسابات Play Points</h2>
+<div class="notice">جميع الحسابات بسعر موحد 60 جنيه.</div>
+<select id="server">
+<option value="">اختر السيرفر</option>
+<option>أمريكي 🇺🇸</option>
+<option>بريطاني 🇬🇧</option>
+<option>إيطالي 🇮🇹</option>
+<option>سويسري 🇨🇭</option>
+<option>إماراتي 🇦🇪</option>
+<option>ياباني 🇯🇵</option>
+</select>
+<div class="price">60 جنيه فقط</div>
+<button id="payAccBtn" onclick="startAccountPayment()">شراء الحساب ودفع 💳</button>
+<button class="back" onclick="goHome()">رجوع</button>
+</div>
+
+<!-- التواصل -->
+<div class="panel" id="contact">
+<h2>📞 تواصل معنا</h2>
+<p>فريق SHADOW Z جاهز لمساعدتك.</p>
+<button onclick="whatsapp('مرحباً SHADOW Z، أريد الاستفسار عن خدمات المتجر')">تواصل عبر واتساب</button>
+<button class="back" onclick="goHome()">رجوع</button>
+</div>
+
+<div class="panel" id="about">
+<h2>👑 SHADOW Z</h2>
+<p>متجر متخصص في شحن الألعاب وبيع حسابات Play Points.</p>
+<div class="notice">شكراً لثقتك بنا ❤️</div>
+<button class="back" onclick="goHome()">رجوع</button>
+</div>
+
+</main>
+
+<footer>
+<div class="logo">SHADOW <span>Z</span></div>
+<p>© 2026 SHADOW Z - جميع الحقوق محفوظة</p>
+<p>POWERED BY SHADOW Z ⚡</p>
+</footer>
+
+<script>
+const phone="201115203590";
+
+function openPanel(id){
+document.getElementById("home").style.display="none";
+document.querySelectorAll(".panel").forEach(p=>p.style.display="none");
+document.getElementById(id).style.display="block";
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function goHome(){
+document.querySelectorAll(".panel").forEach(p=>p.style.display="none");
+document.getElementById("home").style.display="block";
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showPackages(){
+let game=document.getElementById("game").value;
+let area=document.getElementById("packageArea");
+let pack=document.getElementById("package");
+let packages={
+"Free Fire":[
+["100 جوهرة", 65],
+["210 جوهرة", 115],
+["530 جوهرة", 270],
+["1080 جوهرة", 550],
+["2200 جوهرة", 1150]
+],
+"PUBG Mobile":[
+["60 شدة", 50],
+["325 شدة", 250],
+["660 شدة", 500]
+],
+"PES / eFootball":[
+["100 كوينز", 60]
+],
+"Call of Duty":[
+["80 CP", 50]
+],
+"Roblox":[["80 Robux", 45]],
+"Mobile Legends":[["86 Diamonds", 50]],
+"Blood Strike":[["100 Gold", 40]],
+"Clash of Clans":[["باقة جواهر", 100]],
+"Clash Royale":[["باقة جواهر", 100]],
+"Brawl Stars":[["باقة جواهر", 100]],
+"لعبة أخرى":[["تواصل لتحديد الباقة", 100]]
+};
+pack.innerHTML="";
+(packages[game]||[]).forEach((item)=>{
+let o=document.createElement("option");
+o.value=item[0];
+o.dataset.price = item[1];
+o.textContent=item[0]+" - "+item[1]+" جنيه";
+pack.appendChild(o);
+});
+area.style.display="block";
+updatePrice();
+}
+
+function updatePrice(){
+let packSelect = document.getElementById("package");
+let selectedOption = packSelect.options[packSelect.selectedIndex];
+if(selectedOption){
+let price = selectedOption.dataset.price;
+document.getElementById("price").textContent = "السعر: " + price + " جنيه";
+}
+}
+
+async function startPayment(){
+let game=document.getElementById("game").value;
+let packSelect=document.getElementById("package");
+let pack=packSelect.value;
+let price = packSelect.options[packSelect.selectedIndex].dataset.price;
+let id=document.getElementById("playerID").value.trim();
+
+if(!game||!pack||!id){
+alert("من فضلك أكمل جميع البيانات وادخل ID اللاعب");
+return;
+}
+
+let btn = document.getElementById("payGameBtn");
+btn.disabled = true;
+btn.textContent = "جاري تجهيز صفحة الدفع...";
+
+let order_id = "SHADOW_" + Date.now();
+let description = "شحن " + game + " - " + pack + " (ID: " + id + ")";
+
+try {
+let res = await fetch('/api/create-payment', {
+method: 'POST',
+headers: {'Content-Type': 'application/json'},
+body: JSON.stringify({ amount: Number(price), order_id: order_id, description: description })
+});
+let data = await res.json();
+if(data.checkout_url){
+window.location.href = data.checkout_url;
+} else {
+alert("حدث خطأ أثناء إنشاء الفاتورة: " + (data.error || "تأكد من مفتاح الربط في Vercel"));
+btn.disabled = false;
+btn.textContent = "ادفع الآن تلقائياً 💳";
+}
+} catch(err) {
+alert("فشل الاتصال بخدمة الدفع.");
+btn.disabled = false;
+btn.textContent = "ادفع الآن تلقائياً 💳";
+}
+}
+
+async function startAccountPayment(){
+let server=document.getElementById("server").value;
+if(!server){
+alert("اختر السيرفر أولاً");
+return;
+}
+
+let btn = document.getElementById("payAccBtn");
+btn.disabled = true;
+btn.textContent = "جاري تجهيز صفحة الدفع...";
+
+let order_id = "ACC_" + Date.now();
+let description = "حساب Play Points - سيرفر " + server;
+
+try {
+let res = await fetch('/api/create-payment', {
+method: 'POST',
+headers: {'Content-Type': 'application/json'},
+body: JSON.stringify({ amount: 60, order_id: order_id, description: description })
+});
+let data = await res.json();
+if(data.checkout_url){
+window.location.href = data.checkout_url;
+} else {
+alert("حدث خطأ أثناء إنشاء الفاتورة.");
+btn.disabled = false;
+btn.textContent = "شراء الحساب ودفع 💳";
+}
+} catch(err) {
+alert("فشل الاتصال بخدمة الدفع.");
+btn.disabled = false;
+btn.textContent = "شراء الحساب ودفع 💳";
+}
+}
+
+function whatsapp(message){
+window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
+}
+
+setTimeout(()=>{
+alert("🌑 أهلاً بك في SHADOW Z! نورت المتجر، اختر خدمتك واستمتع بتجربتك.");
+},1200);
+</script>
+</body>
+</html>
